@@ -1,0 +1,25 @@
+﻿services:
+  - type: web
+    name: silva-turismo
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build && npm run db:generate -w server && npm run db:deploy -w server
+    startCommand: npm run start -w server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: TAX_RATE
+        value: "0.13"
+      - key: LOG_LEVEL
+        value: info
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
