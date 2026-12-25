@@ -17,6 +17,8 @@
     "build": "npm run build -w shared && npm run build -w server && tsc -b && vite build",
     "build:web": "tsc -b && vite build",
     "build:shared": "npm run build -w shared",
+    "build:render": "npm run build && npm run db:generate -w server",
+    "start": "npm run start -w server",
     "db:generate": "npm run db:generate -w server",
     "db:deploy": "npm run db:deploy -w server",
     "lint": "eslint .",
