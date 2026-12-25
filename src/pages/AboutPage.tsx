@@ -1,4 +1,4 @@
-import { Compass, HeartHandshake, Leaf, MapPin, Sparkles } from 'lucide-react'
+import { Crown, HeartHandshake, Leaf, MapPin, Sparkles } from 'lucide-react'
 import { ButtonLink } from '../components/ui/Button.tsx'
 
 const stats = [
@@ -40,13 +40,13 @@ export function AboutPage() {
         </div>
         <div className="container-page py-24 text-sand-50 sm:py-32">
           <p className="text-xs font-semibold uppercase tracking-[0.26em] text-gold-300">
-            Sobre Silva Industrias
+            Sobre Lion Palace
           </p>
           <h1 className="mt-4 max-w-3xl text-4xl leading-tight sm:text-6xl">
             La Paz se recorre despacio, mirando hacia arriba.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-sand-100/75">
-            Silva Industrias nació en 2014 de una idea sencilla: los mejores viajes no son los que más sitios
+            Lion Palace nació en 2014 de una idea sencilla: los mejores viajes no son los que más sitios
             acumulan, sino los que dejan algo. Desde La Paz diseñamos experiencias por todo el
             departamento, de la mano de guías, cocineras y comunidades que conocen y aman su
             territorio.
@@ -85,10 +85,10 @@ export function AboutPage() {
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <ButtonLink to="/destinos">
-              <Compass className="size-4" aria-hidden /> Ver destinos
+              <Crown className="size-4" aria-hidden /> Ver paquetes
             </ButtonLink>
             <ButtonLink to="/registro" variant="outline">
-              Únete a Silva Industrias
+              Únete a Lion Palace
             </ButtonLink>
           </div>
         </div>
@@ -116,7 +116,7 @@ export function AboutPage() {
           <MapPin className="mx-auto size-7 text-clay-500" aria-hidden />
           <h2 className="mt-4 text-3xl font-semibold text-forest-900">Nos encantará conocerte</h2>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted">
-            Escríbenos a <span className="font-semibold text-forest-800">hola@silvaindustrias.bo</span> o
+            Escríbenos a <span className="font-semibold text-forest-800">hola@lionpalace.bo</span> o
             visítanos en nuestra oficina de Sopocachi, en La Paz. El café de los Yungas siempre
             está listo.
           </p>

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { Compass, Quote } from 'lucide-react'
+import { Crown, Quote } from 'lucide-react'
 
 interface AuthShellProps {
   title: string
@@ -29,10 +29,10 @@ export function AuthShell({
           <div className="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-900/30 to-forest-900/10" />
           <div className="relative flex h-full flex-col justify-between p-10 text-sand-50">
             <Link to="/" className="flex items-center gap-2.5">
-              <span className="flex size-10 items-center justify-center rounded-2xl bg-sand-100 text-forest-900">
-                <Compass className="size-5" aria-hidden />
+              <span className="flex size-10 items-center justify-center rounded-2xl bg-gold-400 text-forest-950">
+                <Crown className="size-5" aria-hidden />
               </span>
-              <span className="font-display text-2xl font-semibold">Silva Industrias</span>
+              <span className="font-display text-2xl font-semibold">Lion Palace</span>
             </Link>
             <div>
               <Quote className="size-8 text-gold-300" aria-hidden />

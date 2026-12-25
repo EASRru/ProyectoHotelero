@@ -12,8 +12,8 @@ import { Button } from '../components/ui/Button.tsx'
 import { AuthShell, FieldError } from '../components/layout/AuthShell.tsx'
 
 const demoAccounts = [
-  { label: 'Viajero', email: 'viajero@silvaindustrias.app', password: 'Viajero123!' },
-  { label: 'Admin', email: 'admin@silvaindustrias.app', password: 'Admin12345!' },
+  { label: 'Viajero', email: 'viajero@lionpalace.app', password: 'Viajero123!' },
+  { label: 'Admin', email: 'admin@lionpalace.app', password: 'Admin12345!' },
 ]
 
 export function LoginPage() {
@@ -124,7 +124,7 @@ export function LoginPage() {
           ))}
         </div>
         <p className="mt-2 text-[11px] text-muted">
-          Admin: admin@silvaindustrias.app / Admin12345! · Viajero: viajero@silvaindustrias.app / Viajero123!
+          Admin: admin@lionpalace.app / Admin12345! · Viajero: viajero@lionpalace.app / Viajero123!
         </p>
       </div>
     </AuthShell>

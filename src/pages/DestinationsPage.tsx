@@ -93,13 +93,13 @@ export function DestinationsPage() {
       <section className="border-b border-sand-200 bg-sand-100/60">
         <div className="container-page py-12 sm:py-16">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-clay-600">
-            Catálogo La Paz
+            Paquetes turísticos · Lion Palace La Paz
           </p>
           <h1 className="mt-3 max-w-2xl text-4xl font-semibold text-forest-900 sm:text-5xl">
-            Encuentra el lugar que encaja contigo
+            Elige tu paquete y reserva al instante
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-            Filtra por categoría, presupuesto en bolivianos o número de viajeros. Cada destino
+            Filtra por categoría, presupuesto en bolivianos o número de viajeros. Cada paquete
             incluye disponibilidad en tiempo real y precio final con impuestos.
           </p>
         </div>
@@ -119,7 +119,7 @@ export function DestinationsPage() {
           ) : destinations.isError ? (
             <EmptyState
               icon={Compass}
-              title="No hemos podido cargar los destinos"
+              title="No hemos podido cargar los paquetes"
               description="Revisa tu conexión e inténtalo de nuevo en unos segundos."
               action={
                 <Button onClick={() => destinations.refetch()} variant="outline">

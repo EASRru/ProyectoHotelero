@@ -16,7 +16,7 @@ export function AdminLayout() {
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-clay-600">
           Administración
         </p>
-        <h1 className="text-3xl font-semibold text-forest-900 sm:text-4xl">Panel de Silva Industrias · La Paz</h1>
+        <h1 className="text-3xl font-semibold text-forest-900 sm:text-4xl">Panel de Lion Palace · La Paz</h1>
       </div>
 
       <nav className="mt-7 flex flex-wrap gap-2" aria-label="Secciones de administración">

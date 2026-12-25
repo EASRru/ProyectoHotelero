@@ -8,10 +8,10 @@ type Size = 'sm' | 'md' | 'lg'
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-forest-700 text-sand-50 hover:bg-forest-800 shadow-[0_12px_30px_-14px_rgba(20,43,36,0.7)]',
-  secondary: 'bg-clay-500 text-white hover:bg-clay-600',
+    'bg-forest-900 text-gold-300 hover:bg-forest-800 shadow-[0_12px_30px_-14px_rgba(18,27,48,0.75)]',
+  secondary: 'bg-clay-500 text-forest-950 hover:bg-clay-400',
   ghost: 'bg-transparent text-forest-800 hover:bg-forest-50',
-  outline: 'border border-forest-200 bg-white/70 text-forest-800 hover:border-forest-400 hover:bg-white',
+  outline: 'border border-gold-400/70 bg-white/70 text-forest-800 hover:border-gold-500 hover:bg-white',
   danger: 'bg-red-600 text-white hover:bg-red-700',
 }
 

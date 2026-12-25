@@ -1,6 +1,6 @@
 ﻿services:
   - type: web
-    name: silva-turismo
+    name: lion-palace
     runtime: node
     plan: free
     buildCommand: npm install --include=dev && npm run build && npm run db:generate -w server && npm run db:deploy -w server

@@ -1,4 +1,4 @@
-﻿# apagar.ps1 - Detiene API, Frontend y PostgreSQL (Silva Industrias La Paz)
+﻿# apagar.ps1 - Detiene API, Frontend y PostgreSQL (Lion Palace La Paz)
 # Uso:  .\apagar.ps1          (pide confirmación)
 #       .\apagar.ps1 -Force   (sin preguntar)
 # Si PowerShell bloquea el script, ejecuta:
@@ -34,7 +34,7 @@ function Stop-Port([int]$port, [string]$label) {
 }
 
 Write-Host ""
-Write-Host "=== Silva Industrias La Paz | apagar ===" -ForegroundColor Cyan
+Write-Host "=== Lion Palace La Paz | apagar ===" -ForegroundColor Cyan
 
 if (-not $Force) {
   $answer = Read-Host "¿Detener web, API y PostgreSQL? (S/N)"

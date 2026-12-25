@@ -8,7 +8,7 @@ async function main() {
   logger.info('PostgreSQL conectado')
 
   const server = app.listen(env.PORT, () => {
-    logger.info(`API Silva Industrias escuchando en http://localhost:${env.PORT}`)
+    logger.info(`API Lion Palace escuchando en http://localhost:${env.PORT}`)
   })
 
   const shutdown = (signal: string) => {

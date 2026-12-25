@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import {
   CalendarDays,
   ChevronDown,
-  Compass,
+  Crown,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -17,7 +17,7 @@ import { ButtonLink } from '../ui/Button.tsx'
 
 const navLinks: Array<{ to: string; label: string; end?: boolean }> = [
   { to: '/', label: 'Inicio', end: true },
-  { to: '/destinos', label: 'Destinos' },
+  { to: '/destinos', label: 'Paquetes' },
   { to: '/nosotros', label: 'Nosotros' },
 ]
 
@@ -51,14 +51,19 @@ export function Header() {
   ]
 
   return (
-    <header className="sticky top-0 z-50 border-b border-sand-200/70 bg-sand-50/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-gold-400/30 bg-sand-50/90 backdrop-blur-xl">
       <div className="container-page flex h-[74px] items-center justify-between gap-4">
-        <Link to="/" className="group flex items-center gap-2.5" aria-label="Silva Industrias, inicio">
-          <span className="flex size-10 items-center justify-center rounded-2xl bg-forest-700 text-sand-50 shadow-[0_10px_24px_-14px_rgba(20,43,36,0.8)] transition group-hover:bg-forest-800">
-            <Compass className="size-5" aria-hidden />
+        <Link to="/" className="group flex items-center gap-3" aria-label="Lion Palace, inicio">
+          <span className="flex size-10 items-center justify-center rounded-2xl bg-forest-900 text-gold-300 shadow-[0_10px_24px_-14px_rgba(18,27,48,0.9)] transition group-hover:bg-forest-800">
+            <Crown className="size-5" aria-hidden />
           </span>
-          <span className="font-display text-2xl font-semibold tracking-tight text-forest-900">
-            Silva Industrias
+          <span className="flex flex-col leading-none">
+            <span className="font-display text-2xl font-semibold tracking-tight text-forest-900">
+              Lion Palace
+            </span>
+            <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.28em] text-clay-600">
+              La Paz · Bolivia
+            </span>
           </span>
         </Link>
 
@@ -71,7 +76,7 @@ export function Header() {
                   {isActive ? (
                     <motion.span
                       layoutId="nav-underline"
-                      className="absolute -bottom-1 left-0 h-0.5 w-full rounded-full bg-clay-500"
+                      className="absolute -bottom-1 left-0 h-0.5 w-full rounded-full bg-gold-500"
                     />
                   ) : null}
                 </span>
@@ -86,11 +91,11 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => setMenuOpen((open) => !open)}
-                className="flex items-center gap-2 rounded-full border border-sand-200 bg-white/80 py-1.5 pl-1.5 pr-3 text-sm font-semibold text-forest-800 transition hover:border-forest-300"
+                className="flex items-center gap-2 rounded-full border border-sand-200 bg-white/80 py-1.5 pl-1.5 pr-3 text-sm font-semibold text-forest-800 transition hover:border-gold-400"
                 aria-expanded={menuOpen}
                 aria-haspopup="menu"
               >
-                <span className="flex size-8 items-center justify-center rounded-full bg-forest-700 text-[11px] font-bold text-sand-50">
+                <span className="flex size-8 items-center justify-center rounded-full bg-forest-900 text-[11px] font-bold text-gold-300">
                   {initials(user.fullName)}
                 </span>
                 <span className="max-w-28 truncate">{user.fullName.split(' ')[0]}</span>
@@ -197,7 +202,7 @@ export function Header() {
                   className={({ isActive }) =>
                     cn(
                       'rounded-xl px-3 py-2.5 text-sm font-semibold',
-                      isActive ? 'bg-forest-700 text-white' : 'text-forest-800 hover:bg-forest-50',
+                      isActive ? 'bg-forest-900 text-gold-300' : 'text-forest-800 hover:bg-forest-50',
                     )
                   }
                 >
@@ -208,7 +213,7 @@ export function Header() {
                 {user ? (
                   <div className="flex flex-col gap-1">
                     <div className="flex items-center gap-3 px-3 pb-2">
-                      <span className="flex size-9 items-center justify-center rounded-full bg-forest-700 text-xs font-bold text-sand-50">
+                      <span className="flex size-9 items-center justify-center rounded-full bg-forest-900 text-xs font-bold text-gold-300">
                         {initials(user.fullName)}
                       </span>
                       <div className="min-w-0">

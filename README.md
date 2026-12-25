@@ -1,4 +1,4 @@
-# Silva Industrias — Turismo con alma en La Paz
+# Lion Palace · La Paz — Hotel boutique y paquetes turísticos
 
 Aplicación web completa de turismo enfocada en el departamento de La Paz, Bolivia: catálogo de atractivos paceños, disponibilidad por fechas, reservas en bolivianos (Bs), reseñas y panel de administración. Frontend en React 19 + Vite y API en Node/Express 5 con PostgreSQL real vía Prisma.
 
@@ -128,9 +128,9 @@ powershell -ExecutionPolicy Bypass -File .\apagar.ps1
 
 | Rol | Email | Contraseña |
 | --- | --- | --- |
-| Administrador | `admin@silvaindustrias.app` | `Admin12345!` |
-| Viajero | `viajero@silvaindustrias.app` | `Viajero123!` |
-| Viajera | `lucia@silvaindustrias.app` | `Lucia12345!` |
+| Administrador | `admin@lionpalace.app` | `Admin12345!` |
+| Viajero | `viajero@lionpalace.app` | `Viajero123!` |
+| Viajera | `lucia@lionpalace.app` | `Lucia12345!` |
 
 En la pantalla de login hay botones para rellenar las credenciales automáticamente.
 

@@ -1,4 +1,4 @@
-﻿# iniciar.ps1 - Enciende PostgreSQL + API + Frontend (Silva Industrias La Paz)
+﻿# iniciar.ps1 - Enciende PostgreSQL + API + Frontend (Lion Palace La Paz)
 # Uso:  .\iniciar.ps1
 # Si PowerShell bloquea el script, ejecuta:
 #   powershell -ExecutionPolicy Bypass -File .\iniciar.ps1
@@ -25,7 +25,7 @@ function Wait-Port([int]$port, [int]$timeoutSec = 20) {
 }
 
 Write-Host ""
-Write-Host "=== Silva Industrias La Paz | iniciar ===" -ForegroundColor Cyan
+Write-Host "=== Lion Palace La Paz | iniciar ===" -ForegroundColor Cyan
 
 # 1) PostgreSQL
 if (Test-Listening 5432) {

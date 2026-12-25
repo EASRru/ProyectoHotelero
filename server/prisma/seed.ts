@@ -507,10 +507,10 @@ async function main() {
   ])
 
   const admin = await prisma.user.upsert({
-    where: { email: 'admin@silvaindustrias.app' },
+    where: { email: 'admin@lionpalace.app' },
     update: { passwordHash: adminPassword, fullName: 'Ana Quispe', role: 'ADMIN', isActive: true },
     create: {
-      email: 'admin@silvaindustrias.app',
+      email: 'admin@lionpalace.app',
       fullName: 'Ana Quispe',
       passwordHash: adminPassword,
       role: 'ADMIN',
@@ -519,10 +519,10 @@ async function main() {
   })
 
   const traveler = await prisma.user.upsert({
-    where: { email: 'viajero@silvaindustrias.app' },
+    where: { email: 'viajero@lionpalace.app' },
     update: { passwordHash: travelerPassword, fullName: 'Diego Mamani', isActive: true },
     create: {
-      email: 'viajero@silvaindustrias.app',
+      email: 'viajero@lionpalace.app',
       fullName: 'Diego Mamani',
       passwordHash: travelerPassword,
       role: 'USER',
@@ -531,10 +531,10 @@ async function main() {
   })
 
   const lucia = await prisma.user.upsert({
-    where: { email: 'lucia@silvaindustrias.app' },
+    where: { email: 'lucia@lionpalace.app' },
     update: { passwordHash: luciaPassword, fullName: 'Lucía Choque', isActive: true },
     create: {
-      email: 'lucia@silvaindustrias.app',
+      email: 'lucia@lionpalace.app',
       fullName: 'Lucía Choque',
       passwordHash: luciaPassword,
       role: 'USER',
@@ -731,9 +731,9 @@ async function main() {
 
   console.log('✅ Seed completado: La Paz, Bolivia')
   console.log('   12 destinos, 8 categorías y precios en bolivianos (Bs).')
-  console.log('   Admin:    admin@silvaindustrias.app / Admin12345!')
-  console.log('   Viajero:  viajero@silvaindustrias.app / Viajero123!')
-  console.log('   Viajera:  lucia@silvaindustrias.app / Lucia12345!')
+  console.log('   Admin:    admin@lionpalace.app / Admin12345!')
+  console.log('   Viajero:  viajero@lionpalace.app / Viajero123!')
+  console.log('   Viajera:  lucia@lionpalace.app / Lucia12345!')
 }
 
 main()
