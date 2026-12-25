@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: turismo_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: turismo
+      POSTGRES_PASSWORD: turismo_dev_pass
+      POSTGRES_DB: turismo
+    ports:
+      - "5432:5432"
+    volumes:
+      - turismo_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U turismo -d turismo"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  adminer:
+    image: adminer:latest
+    container_name: turismo_adminer
+    restart: unless-stopped
+    profiles: ["tools"]
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  turismo_pgdata:

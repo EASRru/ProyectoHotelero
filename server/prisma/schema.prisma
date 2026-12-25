@@ -1,0 +1,177 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+enum PriceUnit {
+  PER_NIGHT
+  PER_TRIP
+}
+
+model User {
+  id            String    @id @default(uuid()) @db.Uuid
+  email         String    @unique @db.VarChar(255)
+  passwordHash  String    @map("password_hash")
+  fullName      String    @map("full_name") @db.VarChar(120)
+  role          Role      @default(USER)
+  isActive      Boolean   @default(true) @map("is_active")
+  emailVerified Boolean   @default(false) @map("email_verified")
+  lastLoginAt   DateTime? @map("last_login_at") @db.Timestamptz(3)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  bookings            Booking[]
+  reviews             Review[]
+  refreshTokens       RefreshToken[]
+  destinationsCreated Destination[]  @relation("DestinationCreator")
+
+  @@map("users")
+}
+
+model Category {
+  id           String        @id @default(uuid()) @db.Uuid
+  slug         String        @unique @db.VarChar(80)
+  name         String        @unique @db.VarChar(80)
+  icon         String?       @db.VarChar(50)
+  destinations Destination[]
+
+  @@map("categories")
+}
+
+model Destination {
+  id            String    @id @default(uuid()) @db.Uuid
+  slug          String    @unique @db.VarChar(160)
+  title         String    @db.VarChar(160)
+  description   String
+  categoryId    String    @map("category_id") @db.Uuid
+  city          String    @db.VarChar(100)
+  country       String    @db.VarChar(100)
+  address       String?   @db.VarChar(255)
+  latitude      Decimal?  @db.Decimal(9, 6)
+  longitude     Decimal?  @db.Decimal(9, 6)
+  priceAmount   Decimal   @map("price_amount") @db.Decimal(10, 2)
+  priceUnit     PriceUnit @default(PER_NIGHT) @map("price_unit")
+  currency      String    @default("BOB") @db.Char(3)
+  durationDays  Int       @map("duration_days") @db.SmallInt
+  maxGroupSize  Int       @map("max_group_size") @db.SmallInt
+  dailyCapacity Int       @map("daily_capacity") @db.SmallInt
+  coverImageUrl String    @map("cover_image_url")
+  ratingAvg     Decimal   @default(0) @map("rating_avg") @db.Decimal(3, 2)
+  reviewCount   Int       @default(0) @map("review_count")
+  isActive      Boolean   @default(true) @map("is_active")
+  createdBy     String?   @map("created_by") @db.Uuid
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  category  Category           @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  creator   User?              @relation("DestinationCreator", fields: [createdBy], references: [id], onDelete: SetNull)
+  images    DestinationImage[]
+  bookings  Booking[]
+  reviews   Review[]
+
+  @@index([isActive, categoryId, priceAmount])
+  @@index([city])
+  @@index([country])
+  @@map("destinations")
+}
+
+model DestinationImage {
+  id            String   @id @default(uuid()) @db.Uuid
+  destinationId String   @map("destination_id") @db.Uuid
+  url           String
+  alt           String   @default("") @db.VarChar(160)
+  sortOrder     Int      @default(0) @map("sort_order")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  destination Destination @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+
+  @@unique([destinationId, sortOrder])
+  @@map("destination_images")
+}
+
+model Booking {
+  id            String        @id @default(uuid()) @db.Uuid
+  reference     String        @unique @db.VarChar(20)
+  idempotencyKey String?      @unique @map("idempotency_key") @db.VarChar(100)
+  userId        String        @map("user_id") @db.Uuid
+  destinationId String        @map("destination_id") @db.Uuid
+  startDate     DateTime      @map("start_date") @db.Date
+  endDate       DateTime      @map("end_date") @db.Date
+  guests        Int           @db.SmallInt
+  nights        Int           @db.SmallInt
+  unitPrice     Decimal       @map("unit_price") @db.Decimal(10, 2)
+  subtotal      Decimal       @db.Decimal(12, 2)
+  taxAmount     Decimal       @map("tax_amount") @db.Decimal(12, 2)
+  totalAmount   Decimal       @map("total_amount") @db.Decimal(12, 2)
+  currency      String        @db.Char(3)
+  status        BookingStatus @default(CONFIRMED)
+  notes         String?
+  cancelledAt   DateTime?     @map("cancelled_at") @db.Timestamptz(3)
+  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Restrict)
+  destination Destination @relation(fields: [destinationId], references: [id], onDelete: Restrict)
+  review      Review?
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([destinationId, startDate, endDate])
+  @@index([status, startDate])
+  @@map("bookings")
+}
+
+model Review {
+  id            String   @id @default(uuid()) @db.Uuid
+  userId        String   @map("user_id") @db.Uuid
+  destinationId String   @map("destination_id") @db.Uuid
+  bookingId     String?  @unique @map("booking_id") @db.Uuid
+  rating        Int      @db.SmallInt
+  comment       String?
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Restrict)
+  destination Destination @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+  booking     Booking?    @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, destinationId])
+  @@index([destinationId, createdAt(sort: Desc)])
+  @@map("reviews")
+}
+
+model RefreshToken {
+  id                String    @id @default(uuid()) @db.Uuid
+  userId            String    @map("user_id") @db.Uuid
+  tokenHash         String    @unique @map("token_hash") @db.Char(64)
+  familyId          String    @map("family_id") @db.Uuid
+  replacedByTokenId String?   @map("replaced_by_token_id") @db.Uuid
+  expiresAt         DateTime  @map("expires_at") @db.Timestamptz(3)
+  revokedAt         DateTime? @map("revoked_at") @db.Timestamptz(3)
+  ip                String?   @db.Inet
+  userAgent         String?   @map("user_agent")
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  replacedByToken RefreshToken?  @relation("TokenRotation", fields: [replacedByTokenId], references: [id], onDelete: SetNull)
+  replaces        RefreshToken[] @relation("TokenRotation")
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
