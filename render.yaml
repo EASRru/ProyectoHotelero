@@ -24,4 +24,4 @@
       - key: JWT_REFRESH_SECRET
         generateValue: true
       - key: CORS_ORIGIN
-        sync: false
+        value: https://proyectohotelero-umht.onrender.com
