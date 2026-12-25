@@ -20,6 +20,7 @@
     "build:render": "npm run build && npm run db:generate -w server",
     "postinstall": "npm run build:shared",
     "start": "npm run start -w server",
+    "start:seeded": "npm run db:deploy -w server && npm run db:seed -w server && npm run start -w server",
     "db:generate": "npm run db:generate -w server",
     "db:deploy": "npm run db:deploy -w server",
     "lint": "eslint .",
