@@ -1,4 +1,6 @@
 import { randomUUID } from 'node:crypto'
+import fs from 'node:fs'
+import path from 'node:path'
 import cookieParser from 'cookie-parser'
 import cors from 'cors'
 import express from 'express'
@@ -110,6 +112,26 @@ app.use('/api/v1/destinations', destinationReviewsRouter)
 app.use('/api/v1/bookings', bookingsRouter)
 app.use('/api/v1/reviews', reviewsRouter)
 app.use('/api/v1/admin', adminRouter)
+
+const webDistCandidates = [
+  path.resolve(process.cwd(), 'dist'),
+  path.resolve(process.cwd(), '..', 'dist'),
+]
+const webDist = webDistCandidates.find((candidate) =>
+  fs.existsSync(path.join(candidate, 'index.html')),
+)
+
+if (webDist) {
+  app.use(
+    express.static(webDist, {
+      index: false,
+      maxAge: isProduction ? '1d' : 0,
+    }),
+  )
+  app.get(/^\/(?!api(?:\/|$)|uploads(?:\/|$)).*/, (_req, res) => {
+    res.sendFile(path.join(webDist, 'index.html'))
+  })
+}
 
 app.use(notFoundHandler)
 app.use(errorHandler)
